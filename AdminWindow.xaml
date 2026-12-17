@@ -1,0 +1,69 @@
+﻿<Window x:Class="kyrsi.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учебные курсы — Администратор" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA" FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1E4A7A">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Text="УЧЕБНЫЕ КУРСЫ" Foreground="White"
+                           FontSize="16" FontWeight="Bold"
+                           Margin="20,0,0,25"/>
+                <TextBlock Text="Пользователи" Foreground="White" Padding="20,10"
+                           Background="#2C5F9E" FontWeight="Bold"/>
+                <TextBlock Text="Группы"        Foreground="#CCD9E8" Padding="20,10"/>
+                <TextBlock Text="Дисциплины"    Foreground="#CCD9E8" Padding="20,10"/>
+                <TextBlock Text="Курсы"         Foreground="#CCD9E8" Padding="20,10"/>
+                <TextBlock Text="Отчёты"        Foreground="#CCD9E8" Padding="20,10"/>
+                <TextBlock Text="Настройки"     Foreground="#CCD9E8" Padding="20,10"/>
+            </StackPanel>
+        </Border>
+
+        <DockPanel Grid.Column="1" Margin="20">
+
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                <TextBlock Text="ПОЛЬЗОВАТЕЛИ" FontSize="20" FontWeight="Bold"
+                           Foreground="#2C5F9E" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="+ Добавить" Width="120" Height="32" Margin="0,0,10,0"
+                            Background="#27AE60" Foreground="White"
+                            BorderThickness="0" Click="btnAdd_Click"/>
+                    <Button Content="Выйти" Width="80" Height="32"
+                            Background="#EB5757" Foreground="White"
+                            BorderThickness="0" Click="btnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtSearch" Width="200" Margin="5,0,10,0"
+                         TextChanged="Filter_Changed"/>
+                <TextBlock Text="Роль:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cmbRoleFilter" Width="140" Margin="5,0,10,0"
+                          SelectionChanged="Filter_Changed"/>
+                <Button Content="Найти" Width="90" Click="Filter_Changed"/>
+            </StackPanel>
+
+            <DataGrid x:Name="dgUsers" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserSortColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID"    Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="ФИО"   Binding="{Binding FIO}" Width="250"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                    <DataGridTextColumn Header="Роль"  Binding="{Binding RoleName}" Width="140"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="120"/>
+                    <DataGridTextColumn Header="Дата регистрации"
+                                        Binding="{Binding RegDate, StringFormat=dd.MM.yyyy}"
+                                        Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</Window>

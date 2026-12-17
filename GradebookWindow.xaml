@@ -1,0 +1,35 @@
+﻿<Window x:Class="kyrsi.GradebookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ведомость" Height="620" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA" FontFamily="Segoe UI">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Курс:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbCourse" Width="250" Margin="5,0,15,0"
+                      DisplayMemberPath="Title" SelectionChanged="Course_Changed"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom" Content="Сохранить изменения"
+                Height="36" Margin="0,10,0,0"
+                Background="#27AE60" Foreground="White" BorderThickness="0"
+                Click="btnSave_Click"/>
+        <DataGrid x:Name="dgMarks" AutoGenerateColumns="False" IsReadOnly="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ученик" Binding="{Binding Student}" Width="180" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Задание" Binding="{Binding Task}" Width="180" IsReadOnly="True"/>
+                <DataGridComboBoxColumn Header="Статус" SelectedItemBinding="{Binding Status}" Width="130">
+                    <DataGridComboBoxColumn.ItemsSource>
+                        <x:Array Type="sys:String" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                            <sys:String>Выполнено</sys:String>
+                            <sys:String>В процессе</sys:String>
+                            <sys:String>Не выполнено</sys:String>
+                        </x:Array>
+                    </DataGridComboBoxColumn.ItemsSource>
+                </DataGridComboBoxColumn>
+                <DataGridTextColumn Header="Балл" Binding="{Binding Score}" Width="80"/>
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,90 @@
+﻿<Window x:Class="kyrsi.TeacherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учебные курсы — Учитель" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA" FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1F6E3F">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Text="УЧЕБНЫЕ КУРСЫ" Foreground="White"
+                           FontSize="16" FontWeight="Bold" Margin="20,0,0,25"/>
+                <Button Content="Мои курсы" Click="Nav_Click" Tag="courses"
+                        Foreground="White" Background="#27AE60" FontWeight="Bold"
+                        BorderThickness="0" Padding="20,10" HorizontalContentAlignment="Left"/>
+                <Button Content="Задания" Click="Nav_Click" Tag="tasks"
+                        Foreground="#C9E6D3" Background="Transparent"
+                        BorderThickness="0" Padding="20,10" HorizontalContentAlignment="Left"/>
+                <Button Content="Ведомости" Click="Nav_Click" Tag="gradebook"
+                        Foreground="#C9E6D3" Background="Transparent"
+                        BorderThickness="0" Padding="20,10" HorizontalContentAlignment="Left"/>
+                <Button Content="Ученики" Click="Nav_Click" Tag="students"
+                        Foreground="#C9E6D3" Background="Transparent"
+                        BorderThickness="0" Padding="20,10" HorizontalContentAlignment="Left"/>
+                <Button Content="Расписание" Click="Nav_Click" Tag="schedule"
+                        Foreground="#C9E6D3" Background="Transparent"
+                        BorderThickness="0" Padding="20,10" HorizontalContentAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
+        <DockPanel Grid.Column="1" Margin="20">
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,15">
+                <TextBlock Text="МОИ КУРСЫ" FontSize="20" FontWeight="Bold"
+                           Foreground="#1F6E3F" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="+ Создать курс" Width="140" Height="32" Margin="0,0,10,0"
+                            Background="#27AE60" Foreground="White"
+                            BorderThickness="0" Click="btnCreateCourse_Click"/>
+                    <Button Content="Выйти" Width="80" Height="32"
+                            Background="#EB5757" Foreground="White"
+                            BorderThickness="0" Click="btnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <ItemsControl x:Name="icCourses">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="8"
+                                Margin="0,0,15,15" Padding="15"
+                                Width="260" Height="180">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#CCC" BlurRadius="8"
+                                                  ShadowDepth="1" Opacity="0.4"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="15" FontWeight="Bold"
+                                           Foreground="#2C5F9E" TextWrapping="Wrap"/>
+                                <TextBlock Margin="0,10,0,0">
+                                    <Run Text="Учеников: "/><Run Text="{Binding StudentsCount}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Заданий: "/><Run Text="{Binding TasksCount}"/>
+                                </TextBlock>
+                                <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                    <Button Content="Открыть"  Width="100" Margin="0,0,10,0"
+                                            Background="#2C5F9E" Foreground="White"
+                                            BorderThickness="0" Click="OpenCourse_Click"/>
+                                    <Button Content="Изменить" Width="100"
+                                            Background="#F2994A" Foreground="White"
+                                            BorderThickness="0" Click="EditCourse_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+    </Grid>
+</Window>
